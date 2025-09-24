@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO_DO_PROJECT</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #d3cce3, #e9e4f0);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #4B0082;
+            margin-bottom: 20px;
+        }
+
+        .input-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        #inputtxt {
+            width: 300px;
+            padding: 12px 15px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        #inputtxt:focus {
+            border-color: #6f42c1;
+            outline: none;
+        }
+
+        #btn {
+            padding: 12px 20px;
+            background-color: #6f42c1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #btn:hover {
+            background-color: #5a32a3;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        li {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        li button {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .edit-btn {
+            background-color: #ffc107;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background-color: #e0a800;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
+
+        li button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <input type="text" id="inputtxt">
+    <button id="btn">Add</button>
+    <ul id="ul"></ul>
+
+    <script>
+        let input_text = document.getElementById("inputtxt");
+        let button_add = document.getElementById("btn");
+        let un_order = document.getElementById("ul");
+
+        button_add.addEventListener("click", () => {
+            if (input_text.value !== "") {
+                let li = document.createElement("li");
+                li.textContent = input_text.value;
+ 
+                let deleteBtn = document.createElement("button")
+                deleteBtn.textContent = "Delete";
+
+                deleteBtn.addEventListener("click", () => {
+                    alert("You li is removing");
+                    li.remove();
+                });
+
+
+                let editbtn = document.createElement("button")
+                editbtn.textContent = "Edit"
+
+                editbtn.addEventListener("click", () => {
+                    let prevValue = li.firstChild.textContent;
+                    let newvalue = prompt("Enter a New Input", prevValue);
+                    if (newvalue !== "" && newvalue !== null) {
+                        li.firstChild.textContent = newvalue;
+                    }
+                });
+
+
+                li.appendChild(editbtn);
+                li.appendChild(deleteBtn);
+                un_order.appendChild(li);
+                input_text.value = "";
+
+
+
+
+
+            }
+        });
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
